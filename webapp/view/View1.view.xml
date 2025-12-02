@@ -1,0 +1,75 @@
+<mvc:View
+    controllerName="paddleocr.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page id="page" title="Container Number OCR">
+
+        <headerContent>
+            <Button icon="sap-icon://shipping-status" type="Transparent" />
+        </headerContent>
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <!-- Buttons -->
+                <HBox class="sapUiSmallMarginBottom">
+                    <Button
+                        text="Take Photo"
+                        icon="sap-icon://camera"
+                        type="Emphasized"
+                        press="onTakePhoto"
+                        class="sapUiTinyMarginEnd" />
+
+                    <Button
+                        text="Upload Image"
+                        icon="sap-icon://upload"
+                        type="Accept"
+                        press="onUploadImage"
+                        class="sapUiTinyMarginEnd" />
+
+                    <Button
+                        text="Clear Results"
+                        icon="sap-icon://delete"
+                        type="Reject"
+                        press="onClearResults" />
+                </HBox>
+
+                <!-- Hidden HTML file input -->
+                <core:HTML 
+                    content="&lt;input type='file' id='fileUploader' accept='image/*' style='display:none;'/&gt;"/>
+
+                <!-- OCR Output -->
+                <TextArea
+                    id="resultArea"
+                    rows="20"
+                    width="100%"
+                    editable="false"
+                    placeholder="Upload an image to detect container numbers..."
+                    class="sapUiSmallMarginBottom" />
+
+                <!-- Info Panel -->
+                <Panel
+                    headerText="How It Works"
+                    expandable="true"
+                    expanded="false"
+                    class="sapUiSmallMarginTop">
+
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+                            <Text text="1. 📷 Capture or upload a container image" />
+                            <Text text="2. 🤖 YOLO detects container number" />
+                            <Text text="3. 🔍 PaddleOCR extracts text" />
+                            <Text text="4. ✅ AI model validates container number" />
+                        </VBox>
+                    </content>
+
+                </Panel>
+
+            </VBox>
+        </content>
+
+    </Page>
+</mvc:View>
